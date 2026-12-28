@@ -9,7 +9,7 @@
 </style></head>
 <body>
 <div class="header"><div class="brand"><div style="font-size:34px">⚽</div><div><h1>FOOTBALL WORLD ANTALYA</h1><p id="seasonText">Admin dashboard · 18 Oct 2026 – 30 Apr 2027</p></div></div><div class="actions"><div class="lang"><button id="enBtn" class="active" onclick="setLang('en')">EN</button><button id="plBtn" onclick="setLang('pl')">PL</button><button id="ukBtn" onclick="setLang('uk')">UKR</button></div><div class="badge" id="badge">ADMIN · FINANCE + BOOKINGS</div></div></div>
-<div class="wrap">
+<div style="background:#fff1f0;border:2px solid #c73733;border-radius:10px;padding:12px 16px;margin:12px 16px;color:#8f1e1e;font-size:13px;font-weight:700" id="planningConflict">⚠ 20.01.2027 — FC Gagra: konflikt dostępności boisk w godzinach 10:30–12:00 i 16:00–17:30 / Pitch scheduling conflict / Конфлікт розкладу полів. Wymaga uzgodnienia.</div><div class="wrap">
 <div class="toolbar"><div class="mode"><button id="dayBtn" class="active" onclick="setMode('day')">Day</button><button id="monthBtn" onclick="setMode('month')">Month</button><button id="teamsBtn" onclick="setMode('teams')">Teams</button></div><button onclick="move(-1)">←</button><input id="date" type="date" min="2026-10-18" max="2027-04-30" value="2027-01-20" onchange="render()"><button onclick="move(1)">→</button><label class="small" id="pitchFilterLabel">Pitch filter:</label><select id="pitchFilter" onchange="renderMonth()"><option value="all">All pitches</option><option value="1">Pitch 1</option><option value="2">Pitch 2</option><option value="3">Pitch 3</option><option value="4">Pitch 4</option><option value="5">Pitch 5</option><option value="6">Pitch 6</option></select><div class="legend"><span><i class="dot" style="background:var(--green)"></i><span id="freeLegend">Available</span></span><span><i class="dot" style="background:var(--orange)"></i><span id="partialLegend">Partly booked</span></span><span><i class="dot" style="background:var(--red)"></i><span id="bookedLegend">Booked</span></span></div></div>
 <div id="dayView"><div class="card"><div class="scroller"><table class="schedule" id="schedule"></table></div><div class="mobileDay" id="mobileDay"></div></div><h2 class="sectionTitle" id="listTitle"></h2><div class="card"><div class="scroller"><table class="table" id="list"></table></div></div></div>
 <div id="monthView" style="display:none"><div class="card"><h2 class="sectionTitle" id="summaryTitle" style="margin-top:0">Booking summary</h2><div class="scroller"><table class="table summaryTable" id="summaryTable"></table></div></div><div class="card"><div class="scroller"><div class="monthGrid" id="monthGrid"></div></div></div></div>
@@ -42,7 +42,7 @@ function mk(){
       const candidates=P.filter(p=>g.slots.every(time=>!used.has(ds+'|'+p+'|'+time)))
         .sort((a,b)=>loads[a]-loads[b]||((a-offset+6)%6)-((b-offset+6)%6));
       const pitch=candidates[0];
-      if(pitch===undefined)throw new Error('No pitch available on '+ds+' for '+g.team);
+      if(pitch===undefined){b.push({date:ds,pitch:0,time:g.slots[0],team:g.team,kind:'conflict',preliminary:true,conflict:true});continue;}
       for(const time of g.slots){
         used.add(ds+'|'+pitch+'|'+time);
         loads[pitch]++;
